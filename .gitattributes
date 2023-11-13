@@ -1,0 +1,2 @@
+*.duckdb filter=lfs diff=lfs merge=lfs -text
+src/playground_vr/browser_datacollect.ipynb filter=lfs diff=lfs merge=lfs -text
