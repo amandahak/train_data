@@ -1,0 +1,15 @@
+dbt_example:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      # Absoluuttisen Path-kentän ohjeet:
+      # <1> = käyttäjänimi (Win/macOS)
+      # <2> = käyttäjänimi (GitLab)
+      # Dbt näyttää lisäävän C:-aseman automaattisesti. Tämä on heikosti 
+      # dokumentoitu, mutta näyttää toimivan.
+      # path: '/Users/<1>/Code/data-alustat-2023/<2>/dbt_example/data/warehouse/example.duckdb'
+      # ...
+      # Voit käyttää myös relatiivista, jossa '..' tarkoittaa yhtä ylemmän tason hakemistoa.
+      path: '../data/warehouse/example.duckdb'
+      schema: medallion

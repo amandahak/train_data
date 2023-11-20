@@ -1,0 +1,44 @@
+[0m18:13:08.385228 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000268B0375050>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000268B0363D10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000268B034ACD0>]}
+
+
+============================== 18:13:08.389573 | dd55b345-abb2-4b0d-a8dc-c4246fd16bb6 ==============================
+[0m18:13:08.389573 [info ] [MainThread]: Running with dbt=1.7.1
+[0m18:13:08.390579 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'write_json': 'True', 'partial_parse': 'True', 'cache_selected_only': 'False', 'profiles_dir': 'C:\\Users\\nadin\\.dbt', 'debug': 'False', 'fail_fast': 'False', 'log_path': 'logs', 'version_check': 'True', 'warn_error': 'None', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'log_format': 'default', 'invocation_command': 'dbt init dbt_example', 'introspect': 'True', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'send_anonymous_usage_stats': 'True'}
+[0m18:13:08.391578 [warn ] [MainThread]: [ConfigFolderDirectory]: Unable to parse dict {'dir': WindowsPath('C:/Users/nadin/.dbt')}
+[0m18:13:08.392656 [info ] [MainThread]: Creating dbt configuration folder at 
+[0m18:13:08.393663 [debug] [MainThread]: Starter project path: C:\Projects\data_alustat_2023\nadinalehtonen\.venv\Lib\site-packages\dbt\include\starter_project
+[0m18:13:08.439954 [info ] [MainThread]: 
+Your new dbt project "dbt_example" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m18:13:08.441434 [info ] [MainThread]: Setting up your profile.
+[0m18:13:34.625412 [info ] [MainThread]: Profile dbt_example written to C:\Users\nadin\.dbt\profiles.yml using target's sample configuration. Once updated, you'll be able to start developing with dbt.
+[0m18:13:34.627617 [debug] [MainThread]: Command `dbt init` succeeded at 18:13:34.626414 after 26.25 seconds
+[0m18:13:34.627617 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000268B0374150>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000268B02B65D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000268A923B590>]}
+[0m18:13:34.627617 [debug] [MainThread]: Flushing usage events
+[0m17:40:20.171671 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027323C794D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000273234D2210>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000273209695D0>]}
+
+
+============================== 17:40:20.176902 | ba4626b2-d364-4bc3-b5fd-ff2bb51aba58 ==============================
+[0m17:40:20.176902 [info ] [MainThread]: Running with dbt=1.7.1
+[0m17:40:20.177909 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'profiles_dir': 'C:\\Users\\nadin\\.dbt', 'debug': 'False', 'warn_error': 'None', 'log_path': 'logs', 'version_check': 'True', 'fail_fast': 'False', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'log_format': 'default', 'invocation_command': 'dbt build', 'introspect': 'True', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'send_anonymous_usage_stats': 'True'}
+[0m17:40:20.179133 [error] [MainThread]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path C:\Projects\data_alustat_2023\nadinalehtonen\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m17:40:20.180643 [debug] [MainThread]: Command `dbt build` failed at 17:40:20.180643 after 0.06 seconds
+[0m17:40:20.180643 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027323790490>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027323C49E10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027322CD2FD0>]}
+[0m17:40:20.181655 [debug] [MainThread]: Flushing usage events

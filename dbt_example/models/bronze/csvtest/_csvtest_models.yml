@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: manual_customers
+    description: >
+      Customer's data. This is updated manually by the sales teams. 
+      by hand. Using Notebook
+    columns:
+      - name: id
+        description: "Customer ID"
+        tests:
+          - unique
+          - not_null
+
+  - name: manual_orders
+    description: >
+      Order's data. This is updated manually by the sales teams. 
+      by hand. Using Notebook
+    columns:
+      - name: id
+        description: "Customer ID"
+        tests:
+          - unique
+          - not_null

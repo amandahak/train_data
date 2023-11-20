@@ -1,0 +1,7 @@
+# Versionumerointi: MAJOR.MINOR.PATCH
+dbt-duckdb==1.7.*   # adapteri
+duckdb==0.9.*       # itse engine
+ipykernel
+polars==0.19.*      # Polars ('pandas' -tyylinen)
+pyarrow==14.0.*     # Apache Arrow
+git+ssh://git@repo.kamit.fi:45065/data-alustat-2023/jaateloauto.git
