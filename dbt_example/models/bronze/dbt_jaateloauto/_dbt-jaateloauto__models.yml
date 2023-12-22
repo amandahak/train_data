@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: method_a_jaateloauto
+    description: >
+      Loren ipsum
+    columns:
+      - name: route_sk
+        description: Primary key {surrogate}
+        data_type: STRING
+        test:
+          - unique
+          - not_null
+      - name: truckId
+      - name: departureDate
+      - name: operatorId
+      - name: operatorFullname
+      - name: runningCurrently
+      - name: version
+      - name: timetableType
+      - name: timetableRows
+       

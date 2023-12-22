@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: polars_jaateloauto
+    schema: medallion_bronze
+    description: >
+      Loren ipsum
+    tables:
+      - name: method_b_jaateloauto
+        description: A source pointing to a table written by Polars
+        columns:
+          - name: route_sk
+            description: Primary key {surrogate}
+            data_type: STRING
+            test:
+              - unique
+              - not_null
+          - name: truckId
+          - name: departureDate
+          - name: operatorId
+          - name: operatorFullname
+          - name: runningCurrently
+          - name: version
+          - name: timetableType
+          - name: timetableRows
+       

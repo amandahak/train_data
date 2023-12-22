@@ -38,5 +38,8 @@ models:
       +materialized: table
       +schema: bronze
     silver: 
-      +materialized: table
       +schema: silver
+      +materialized: table
+    gold:
+      +schema: gold
+      +materialized: table
