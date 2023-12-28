@@ -1,0 +1,8 @@
+dbt_vr:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: '../data_vr/warehouse/example.duckdb'
+      schema: medallion
+
