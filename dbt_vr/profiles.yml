@@ -5,4 +5,7 @@ dbt_vr:
       type: duckdb
       path: '../data_vr/warehouse/example.duckdb'
       schema: medallion
+      ignore_errors: true
+      qquote_identifiers: false 
+      auto_detect: true
 
