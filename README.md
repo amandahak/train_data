@@ -55,14 +55,14 @@ python ../src/data_collecting.py
 ```
 
 The script will fetch train data from the specified API endpoint and save individual train data to a folder named with the current date in the individual_trains directory.
-_Note_ data is currently feched 1.-30.12.2023, change the dates from _data_collecting.py_ in needed. 
+_Note_ data is currently feched 1.-30.12.2023, change the dates from _data_collecting.py_ if needed. 
 
 
 ## Data Loading with dbt: data_load.py
 
 ### Description
 
-The src/data_load.py script processes the individual train data saved by the data collection script using the Polars and DuckDB libraries. It defines a schema for the data and stores it in a DuckDB database. In this case, there are only 3 days worth of data in the database (for demo -purposes only). Rest of the data can be found in _data_vr/datalake/bronze/uusidata_.
+The src/data_load.py script processes the individual train data saved by the data collection script, using the Polars and DuckDB libraries. It defines a schema for the data and stores it in a DuckDB database. In this case, there are only 3 days worth of data in the database (for demo -purposes only). Rest of the data can be found in _data_vr/datalake/bronze/uusidata_.
 
 ### Usage
 Open a terminal and navigate to the project directory.
@@ -96,7 +96,7 @@ To process raw train data at the bronze level, the following scripts are used:
 
 Collects raw data from JSON files and transforms it into a dbt source called _bronze_load_b_.
 
-2. **Data Transformation and loading (method a):** `models/bronze/bronze_load.sql` and `models/bronze/_dbt_vr_Bronze__models.sql`
+2. **Data Transformation and loading (method a):** `models/bronze/bronze_load.sql` and `models/bronze/_dbt_vr_Bronze__models.yml`
 
 Collects raw data from JSON files and transforms it into a dbt source called _bronze_load_
 
@@ -105,8 +105,9 @@ To process data at the silver level:
 `models/silver/d_train.sql` and `models/silver/f_stop.sql`
 
 **method b, for transforming the data to silver -level**
-The script is not currently working
-_src/playground_vr/sql_kopiot/silver_load.py_
+
+This script is not currently working
+_`src/playground_vr/sql_kopiot/silver_load.py`_
 
 
 ## Gold Level Data Processing
