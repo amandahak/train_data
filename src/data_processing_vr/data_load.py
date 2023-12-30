@@ -1,10 +1,10 @@
 #importit
 
-import polars
+import polars as pl
 import duckdb
 from pathlib import Path
 
-# Määritetään schema, joka kuvaa datan rakennetta
+# Määritetään schema
 
 def create_schema():
   SCHEMA = {
@@ -76,7 +76,7 @@ def create_schema():
 # Funktio, jolla luetaan JSON-tiedostot Polars DataFrameen
 
 def json_files_to_pl():
-    staging_tool_path = Path().absolute().parent.parent / "data_vr" / "datalake" / "bronze" / "individual_trains"
+    staging_tool_path = Path().absolute().parent / "data_vr" / "datalake" / "bronze" / "individual_trains"
     vr_full_load_jsons = list(staging_tool_path.glob("*/*.json"))
     polars_df = pl.DataFrame()
 
@@ -89,19 +89,19 @@ def json_files_to_pl():
 
 def write_data():
     # Määritetään DuckDB-tietokannan polku
-    duckdb_path = Path().absolute().parent.parent  / "data_vr" / "warehouse" / "example.duckdb"
+    duckdb_path = Path().absolute().parent  / "data_vr" / "warehouse" / "example.duckdb"
     
-    # Luo yhteys DuckDB-tietokantaan
+    # Luodaan yhteys DuckDB-tietokantaan
     conn = duckdb.connect(database=str(duckdb_path), read_only=False)
 
-    # Kirjoita polars_df tietokantaan
+    # Kirjoitetaan polars_df tietokantaan
     polars_df = json_files_to_pl()
 
 # Määritetään SQL-lause, joka luo tietokantaan taulun ja lisää dataa siihen
     conn.sql("""
     CREATE SCHEMA IF NOT EXISTS medallion_bronze;
 
-    CREATE OR REPLACE TABLE example.medallion_bronze.bronze_load_b AS (
+    INSERT INTO example.medallion_bronze.bronze_load_b AS (
         
         WITH data AS (
         SELECT

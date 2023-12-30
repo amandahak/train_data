@@ -54,14 +54,15 @@ cd dbt_vr
 python ../src/data_collecting.py
 ```
 
-The script will fetch live train data from the specified API endpoint and save individual train data to a folder named with the current date in the individual_trains directory.
+The script will fetch train data from the specified API endpoint and save individual train data to a folder named with the current date in the individual_trains directory.
+_Note_ data is currently feched 1.-30.12.2023, change the dates from _data_collecting.py_ in needed. 
 
 
 ## Data Loading with dbt: data_load.py
 
 ### Description
 
-The src/data_load.py script processes the individual train data saved by the data collection script using the Polars and DuckDB libraries. It defines a schema for the data and stores it in a DuckDB database. This script is designed to be used as a dbt model.
+The src/data_load.py script processes the individual train data saved by the data collection script using the Polars and DuckDB libraries. It defines a schema for the data and stores it in a DuckDB database. In this case, there are only 3 days worth of data in the database (for demo -purposes only). Rest of the data can be found in _data_vr/datalake/bronze/uusidata_.
 
 ### Usage
 Open a terminal and navigate to the project directory.
@@ -108,9 +109,16 @@ The script is not currently working
 _src/playground_vr/sql_kopiot/silver_load.py_
 
 
+## Gold Level Data Processing
+To process data at the gold level:
+`models/gold/hki_stops.sql`
+
+Where the d_train and f_stop-datas are combined and filtered. 
 
 
 
+## Data Analyse
+`analyse_hki_stops.ipynb` is a Jupiter notebook - where you can see how the data is distributed in terms of days and times. 
 
 
 
