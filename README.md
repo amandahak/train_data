@@ -17,7 +17,7 @@ This repository contains Python scripts for processing and storing train-related
 
 ### Set Up a Virtual Environment
 
-1. Open a terminal and navigate to the project directory.
+1. Open a terminal and navigate to the projects root -directory.
 
 2. Create a virtual environment:
 
@@ -34,14 +34,17 @@ This repository contains Python scripts for processing and storing train-related
 
 _Lisää tähän omasta reposta tiedot (klooni tehtäväreposta)_
 
-## Data Collection with dbt: data_collecting.py
+## Data Collection  
+
+_src/data_processing_vr/data_collecting.py_
 
 ### Description
-The src/data_collecting.py script fetches live train data from the Digitraffic API and saves individual train data to separate JSON files. This script is designed to be used as a dbt source.
+
+The _data_collecting.py_ script fetches live train data from the Digitraffic API and saves individual train data to separate JSON files in date -named files. 
 
 ### Usage
 
-Open a terminal and navigate to the dbt_vr -project directory.
+Open a terminal and navigate to the dbt_vr -project directory:
 
 ```bash
 cd dbt_vr
@@ -51,32 +54,37 @@ cd dbt_vr
 **Run the script:**
 
 ```bash
-python ../src/data_collecting.py
+python ../src/data_processing_vr/data_collecting.py
 ```
 
-The script will fetch train data from the specified API endpoint and save individual train data to a folder named with the current date in the individual_trains directory.
-_Note_ data is currently feched 1.-30.12.2023, change the dates from _data_collecting.py_ if needed. 
+The script will fetch train data from the specified API endpoint and save individual train data to a folder named with the current date in the individual_trains directory (data_vr/datalake/bronze/individual_trains)
+**_Note_ data is currently feched 1.-30.12.2023, change the dates from _data_collecting.py_ if needed.**
 
 
-## Data Loading with dbt: data_load.py
+## Data Loading to duckdb
+
+_src/data_processing_vr/data_load.py_
+
+(_src/data_processing_vr/data_load.py_ if for loading more data to database, without swiping the table first)
 
 ### Description
 
-The src/data_load.py script processes the individual train data saved by the data collection script, using the Polars and DuckDB libraries. It defines a schema for the data and stores it in a DuckDB database. In this case, there are only 3 days worth of data in the database (for demo -purposes only). Rest of the data can be found in _data_vr/datalake/bronze/uusidata_.
+The data_load.py script processes the individual train data saved by the data collection script, using the Polars and DuckDB libraries. It defines a schema for the data and stores it in a DuckDB database. _In this case, there are only 3 days worth of data in the database (for demo -purposes only). 
 
 ### Usage
-Open a terminal and navigate to the project directory.
+
+Open a terminal and navigate to the dbt_vr -project directory:
 
 **Run the script:**
 
 ```bash
-python src/data_load.py
+python ../src/data_processing_vr/data_load.py
 ```
 
-The script will read individual train data from JSON files, process it according to the defined schema, and store it in a DuckDB database.
+The script will read individual train data from JSON files, process it according to the defined schema, and store it in a DuckDB database (table: bronze_load_b).
 
 ## dbt Commands
-To run the dbt transformations and models, use the following bash-commands in _dbt_vr_ -project -file:
+To run the dbt transformations and models (silver & gold), use the following bash-commands in _dbt_vr_ -project -file:
 
 ```bash
 # Run the dbt transformations
@@ -102,7 +110,13 @@ Collects raw data from JSON files and transforms it into a dbt source called _br
 
 ## Silver Level Data Processing
 To process data at the silver level: 
+
+Data is extracted from the Bronze table into two different database tables
+
 `models/silver/d_train.sql` and `models/silver/f_stop.sql`
+
+a summary of information about stations and trains
+
 
 **method b, for transforming the data to silver -level**
 
@@ -114,12 +128,8 @@ _`src/playground_vr/sql_kopiot/silver_load.py`_
 To process data at the gold level:
 `models/gold/hki_stops.sql`
 
-Where the d_train and f_stop-datas are combined and filtered. 
-
+Where the d_train and f_stop-datas are combined and filtered by station name 'HKI'.  
 
 
 ## Data Analyse
 `analyse_hki_stops.ipynb` is a Jupiter notebook - where you can see how the data is distributed in terms of days and times. 
-
-
-
