@@ -6,7 +6,7 @@ sources:
     description: "Transformed data with stops information"
     tables:
       - name: bronze_load_b
-        description: "A source pointing to a table written by Polars"
+        description: "Data as raw as possible"
         columns:
           - name: train_sk
             description: "Primary key (surrogate)"
