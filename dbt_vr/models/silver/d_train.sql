@@ -1,4 +1,6 @@
 
+-- exploded: Laajentaa aikataulurivin alkuperäisen taulukon tietueiksi
+
 WITH exploded AS (
 SELECT 
     train_sk,
@@ -17,6 +19,8 @@ SELECT
     unnest(timetableRows) as timetable_row
 FROM {{ source('polars_vr','bronze_load_b') }}
 ),
+
+--defined: Muuntaa timetable_row-rakenteen taulukoksi
 
 defined AS (
     SELECT
@@ -61,6 +65,8 @@ defined AS (
     FROM exploded
 ),
 
+--numbered: numeroi aikataulurivit järjestyksessä: ajan mukaan
+
 numbered AS (
 SELECT
     trainNumber as train_id,
@@ -73,6 +79,8 @@ SELECT
 FROM defined
 ),
 
+--as_list: listat asemista järjestettynä ajan mukaan
+
 as_list AS (
 SELECT
     train_id,
@@ -84,6 +92,8 @@ SELECT
 FROM numbered
 WHERE row_number % 2
 )
+
+--Select: yhteenveto asemista ja juniin liittyvistä tiedoista
 
 SELECT 
     train_id,

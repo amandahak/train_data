@@ -1,4 +1,7 @@
 
+--luodaan väliaikaiset taulut eri vaiheille
+
+--exploded: Laajentaa aikataulurivin alkuperäisen taulukon tietueiksi
 
 WITH exploded AS (
     SELECT
@@ -7,7 +10,7 @@ WITH exploded AS (
     FROM {{ source('polars_vr','bronze_load_b') }}
 ),
 
-
+--defined: Muuntaa timetable_row -rakenteen taulukoksi
 defined AS (
     SELECT
         train_sk,
@@ -50,7 +53,8 @@ defined AS (
         ) as timetable_struct
     FROM exploded
 ),
-    
+
+--flattened: Luodaan taulu, jossa jokainen asema on omalla rivillään ja jokaisella rivillä on tieto asemasta ja junasta
 flattened AS (
     SELECT 
         md5(train_sk || timetable_struct.trainNumber || timetable_struct.stationShortCode) as stop_sk,
@@ -58,6 +62,8 @@ flattened AS (
         timetable_struct.*
     FROM defined
 )
+
+--SELECT: kooste asemista ja juniin liittyvistä tiedoista 
 
 SELECT
     stop_sk,
