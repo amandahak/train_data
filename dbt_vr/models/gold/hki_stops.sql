@@ -1,3 +1,5 @@
+--filteröidään dataa f_stop -taulusta (station_name == 'HKI') CTE:hen hki_stops
+
 WITH hki_stops AS (
     SELECT
         stop_sk,
@@ -13,7 +15,7 @@ WITH hki_stops AS (
     FROM {{ ref('f_stop') }} --medallion_silver.f_stop
     WHERE station_name = 'HKI'
 )
-
+--yhdistetään taulusta d_train ja hki_stops (LEFT JOIN)
 SELECT
     dt.train_id,
     dt.operator_id,
