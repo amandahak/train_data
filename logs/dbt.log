@@ -135,3 +135,17 @@ Runtime Error
 [0m18:12:42.130765 [debug] [MainThread]: Command `dbt run` failed at 18:12:42.130765 after 0.06 seconds
 [0m18:12:42.131797 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D55BBF03D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D55BC6AFD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D55BEC0790>]}
 [0m18:12:42.131797 [debug] [MainThread]: Flushing usage events
+[0m19:26:56.716969 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000207B7F82250>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000207B77F1350>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000207B782EED0>]}
+
+
+============================== 19:26:56.721232 | 744e6fea-831d-4262-b378-51c66a8583f4 ==============================
+[0m19:26:56.721232 [info ] [MainThread]: Running with dbt=1.7.1
+[0m19:26:56.722238 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'version_check': 'True', 'fail_fast': 'False', 'log_path': 'logs', 'debug': 'False', 'profiles_dir': 'C:\\Users\\nadin\\.dbt', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'introspect': 'True', 'log_format': 'default', 'invocation_command': 'dbt deps', 'target_path': 'None', 'static_parser': 'True', 'send_anonymous_usage_stats': 'True'}
+[0m19:26:56.722238 [error] [MainThread]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path C:\Projects\data_alustat_2023\nadinalehtonen\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m19:26:56.723742 [debug] [MainThread]: Command `dbt deps` failed at 19:26:56.723742 after 0.05 seconds
+[0m19:26:56.725267 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000207B77E03D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000207B785AD10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000207B77F01D0>]}
+[0m19:26:56.725779 [debug] [MainThread]: Flushing usage events
