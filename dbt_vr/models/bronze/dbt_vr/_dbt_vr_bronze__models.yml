@@ -38,13 +38,13 @@ models:
       - name: runningCurrently
         description: Is the train currently running
         data_type: BOOLEAN
+      - name: cancelled
+      - name: deleted
       - name: version
       - name: timetableType
-        data_type: STRING
       - name: timetableAcceptanceDate
-        data_type: STRING
       - name: timetTbleRows
-        data_type: JSON[]
-        description: JSON array of timetable rows
+
+
       
 

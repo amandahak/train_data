@@ -1,0 +1,49 @@
+version: 2
+
+sources:
+  - name: polars_vr
+    schema: medallion_bronze
+    description: "Transformed data with stops information"
+    tables:
+      - name: bronze_load_b
+        description: "A source pointing to a table written by Polars"
+        columns:
+          - name: train_sk
+            description: "Primary key (surrogate)"
+            data_type: STRING
+            tests:
+              - unique
+              - not_null
+          - name: trainNumber
+            description: Train number
+            data_type: INT
+            tests:
+              - not_null
+          - name: departureDate
+            description: Departure date
+            data_type: DATE
+            tests:
+              - not_null
+          - name: operatorUICCode
+            description: Operator UIC code
+            data_type: INT
+          - name: operatorShortCode
+            description: Operator short code
+            data_type: STRING
+          - name: trainType
+            description: Train type
+            data_type: STRING
+          - name: trainCategory
+            description: Train category
+            data_type: STRING
+          - name: commuterLineID
+            data_type: STRING
+          - name: runningCurrently
+            description: Is the train currently running
+            data_type: BOOLEAN
+          - name: cancelled
+          - name: deleted
+          - name: version
+          - name: timetableType
+          - name: timetableAcceptanceDate
+          - name: timeTableRows
