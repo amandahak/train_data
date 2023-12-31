@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: f_stop
+    description: >
+      ETL process for transforming the data to silver -level
+    columns:
+      - name: stop_sk
+        description: Primary key {surrogate}
+        type: STRING
+        tests:
+          - unique
+          - not_null
+      - name: train_id
+        description: Train Id
+        type: INT
+        tests:
+          - not_null
+      - name: station_id
+        description: Station Id
+        data_type: INT
+      - name: station_name
+        description: Station name
+        data_type: STRING
+      - name: arrival_lateness
+        description: arrived x min late
+        type: INT
+      - name: departure_lateness
+        description: arrived x min late
+        type: INT
+      - name: arrival_schedule
+        description: Scheduled time for arrival
+      - name: departure_schedule
+        description: Scheduled time for adeparture
+      - name: arrival_actual
+        description: Actuol time for arrival
+      - name: departure_actual
+        description: Actuol time for departure
+      

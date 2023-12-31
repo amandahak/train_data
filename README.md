@@ -1,5 +1,20 @@
-# VR Data Processing with dbt
+# PROJECT DESCRIPTION: 
+*The Data-Alustat 2023 - nadinalehtonen* -project has been implemented as part of Kajaani University of Applied Sciences' (KAMK) "Data to artificial intelligence" engineering education. The project belongs to the Data platforms course. The goal of the project is to retrieve data from the VR Rail Transport API and modify it via Bronze, Silver and Gold into a format that can be used for data visualization.
+
+
+## VR Data Processing with dbt
 This repository contains Python scripts for processing and storing train-related data from the Finnish railway system (VR) using dbt (data build tool). The scripts are organized into a dbt project with separate files for data collection and data loading.
+
+
+## Infos: 
+* Name: Data-Alustat 2023 - nadinalehtonen
+* Autor(s): Lehtonen, Nadina
+* Group ID: TTM22SAI
+* Organization: Kajaani University of Applied Sciences (KAMK)
+* Temporal coverage of target data: 2023/12/01 - 2023/12/30
+
+## REPOSITORY CONTENTS
+
 
 ## Installation
 
@@ -41,6 +56,8 @@ _src/data_processing_vr/data_collecting.py_
 ### Description
 
 The _data_collecting.py_ script fetches live train data from the Digitraffic API and saves individual train data to separate JSON files in date -named files. 
+
+
 
 ### Usage
 

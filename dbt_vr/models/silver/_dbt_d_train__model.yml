@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: d_train
+    description: >
+      ETL process for transforming the data to silver -level
+    columns:
+      - name: train_id
+        description: Primary key {surrogate}
+        type: STRING
+        tests:
+          - unique
+          - not_null
+      - name: operator_id
+        description: Operator Id
+        type: INT
+        tests:
+          - not_null
+      - name: operator_name
+        description: Operator Name
+        data_type: STRING
+      - name: timetable_type
+        description: Timetable Type
+        data_type: STRING
+      - name: station_ids
+        description: Station Ids (list)
+        type: LIST
+      - name: station_names
+        description: station names (list)
+      - name: station_names_string
+        type: STRING
+
+      
+
