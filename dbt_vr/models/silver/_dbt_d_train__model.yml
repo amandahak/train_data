@@ -18,10 +18,10 @@ models:
           - not_null
       - name: operator_name
         description: Operator Name
-        data_type: STRING
+        type: STRING
       - name: timetable_type
         description: Timetable Type
-        data_type: STRING
+        type: STRING
       - name: station_ids
         description: Station Ids (list)
         type: LIST

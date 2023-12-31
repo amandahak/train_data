@@ -5,7 +5,7 @@ ipykernel
 polars==0.19.*      
 pyarrow==14.0.*    
 requests
-pandas==2.1.*
-seaborn==0.13.*
+#pandas==2.1.*
+#seaborn==0.13.*
 
 

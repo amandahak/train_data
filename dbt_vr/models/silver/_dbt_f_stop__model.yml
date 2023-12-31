@@ -18,10 +18,10 @@ models:
           - not_null
       - name: station_id
         description: Station Id
-        data_type: INT
+        type: INT
       - name: station_name
         description: Station name
-        data_type: STRING
+        type: STRING
       - name: arrival_lateness
         description: arrived x min late
         type: INT
@@ -33,7 +33,7 @@ models:
       - name: departure_schedule
         description: Scheduled time for adeparture
       - name: arrival_actual
-        description: Actuol time for arrival
+        description: Actual time for arrival
       - name: departure_actual
-        description: Actuol time for departure
+        description: Actual time for departure
       

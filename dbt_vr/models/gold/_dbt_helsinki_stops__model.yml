@@ -4,50 +4,49 @@ models:
   - name: hki_stops
     description: >
       SQL query filters data from the "f_stop" table where "station_name" is 'HKI' into a Common Table Expression (CTE) named "hki_stops." Then, it performs a LEFT JOIN between the "d_train" table (referenced as {{ ref('d_train') }}) and the "hki_stops" CTE. The resulting query selects specific columns from both tables, including information about train and stop details. Additionally, it determines the direction ('Arrival' or 'Departure') based on the presence of schedule information.
-
     columns:
       - name: train_id
         description: Train identifier
-        data_type: INT
+        type: INT
       - name: operator_id
         description: Operator identifier
-        data_type: INT
+        type: INT
       - name: operator_name
         description: Operator name
-        data_type: STRING
+        type: STRING
       - name: timetable_type
         description: Timetable type
-        data_type: STRING
+        type: STRING
       - name: station_names
         description: List of station names
-        data_type: ARRAY
+        type: ARRAY
       - name: station_names_string
         description: Concatenated string of station names
-        data_type: STRING
+        type: STRING
       - name: stop_sk
         description: Stop surrogate key
-        data_type: INT
+        type: INT
       - name: station_id
         description: Station identifier
-        data_type: INT
+        type: INT
       - name: arrival_lateness
         description: Lateness of arrival
-        data_type: INT
+        type: INT
       - name: departure_lateness
         description: Lateness of departure
-        data_type: INT
+        type: INT
       - name: arrival_schedule
         description: Scheduled arrival time
-        data_type: TIMESTAMP
+        type: TIMESTAMP
       - name: departure_schedule
         description: Scheduled departure time
-        data_type: TIMESTAMP
+        type: TIMESTAMP
       - name: arrival_actual
         description: Actual arrival time
-        data_type: TIMESTAMP
+        type: TIMESTAMP
       - name: departure_actual
         description: Actual departure time
-        data_type: TIMESTAMP
+        type: TIMESTAMP
       - name: direction
         description: Arrival or Departure based on schedule presence
-        data_type: STRING
+        type: STRING

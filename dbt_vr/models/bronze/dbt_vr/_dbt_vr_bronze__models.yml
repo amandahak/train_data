@@ -3,10 +3,7 @@ version: 2
 models:
   - name: bronze_load
     description: >
-      ETL process for loading bronze-level data from Digitraffic API.      
-      The SQL query defines a Common Table Expression (CTE) named "raw_source," which reads JSON files 
-      from a specified directory structure into a table. The main query then generates a surrogate key for each row using specified columns and retrieves all columns from the "raw_source" CTE, combining the original data with the generated surrogate key. This process is designed for data extraction and transformation, 
-      preparing it for further analysis or integration into a data warehouse.
+      ETL process for loading bronze-level data from Digitraffic API. The main query generates a surrogate key for each row.
     columns:
       - name: train_sk
         description: Primary key {surrogate}
