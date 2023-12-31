@@ -3,7 +3,8 @@ version: 2
 models:
   - name: hki_stops
     description: >
-      Filtering data from the f_stop and d_train table where station_name is 'HKI' 
+      SQL query filters data from the "f_stop" table where "station_name" is 'HKI' into a Common Table Expression (CTE) named "hki_stops." Then, it performs a LEFT JOIN between the "d_train" table (referenced as {{ ref('d_train') }}) and the "hki_stops" CTE. The resulting query selects specific columns from both tables, including information about train and stop details. Additionally, it determines the direction ('Arrival' or 'Departure') based on the presence of schedule information.
+
     columns:
       - name: train_id
         description: Train identifier

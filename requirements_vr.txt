@@ -1,8 +1,11 @@
-# Versionumerointi: MAJOR.MINOR.PATCH
-dbt-duckdb==1.7.*   # adapteri
-duckdb==0.9.*       # itse duckDB:n engine
+
+dbt-duckdb==1.7.*   
+duckdb==0.9.*       
 ipykernel
-polars==0.19.*      # Polars ('pandas' -tyylinen)
-pyarrow==14.0.*     # Apache Arrow
+polars==0.19.*      
+pyarrow==14.0.*    
 requests
+pandas==2.1.*
+seaborn==0.13.*
+
 

@@ -13,8 +13,13 @@ This repository contains Python scripts for processing and storing train-related
 * Organization: Kajaani University of Applied Sciences (KAMK)
 * Temporal coverage of target data: 2023/12/01 - 2023/12/30
 
-## REPOSITORY CONTENTS
+## Repository contents
 
+![Repositorys directory stucture](image.png)
+
+## Database contents
+
+![Tables in Database](image-1.png)
 
 ## Installation
 
@@ -29,6 +34,8 @@ This repository contains Python scripts for processing and storing train-related
   - polars==0.19.*
   - pyarrow==14.0.*
   - requests
+  - pandas
+  - seaborn
 
 ### Set Up a Virtual Environment
 
@@ -45,18 +52,21 @@ This repository contains Python scripts for processing and storing train-related
     .\venv\Scripts\activate
     ```
 
-### Clone the Repository:
+4. Install requirements:
 
-_Lisää tähän omasta reposta tiedot (klooni tehtäväreposta)_
+  ```bash
+  pip install -r requirements_vr.txt
+  ```
+
 
 ## Data Collection  
 
 _src/data_processing_vr/data_collecting.py_
 
+
 ### Description
 
 The _data_collecting.py_ script fetches live train data from the Digitraffic API and saves individual train data to separate JSON files in date -named files. 
-
 
 
 ### Usage
@@ -74,7 +84,14 @@ cd dbt_vr
 python ../src/data_processing_vr/data_collecting.py
 ```
 
-The script will fetch train data from the specified API endpoint and save individual train data to a folder named with the current date in the individual_trains directory (data_vr/datalake/bronze/individual_trains)
+*_save_individual_train_data_*: 
+
+is designed to save train data in individual JSON files. It takes a list of train data, an output folder path, and a date parameter. For each train in the provided data, the function creates a JSON file named based on the train number and date, and then saves the corresponding train data in that file. 
+
+*_main_*:
+
+function fetches train data for a specified date range from a REST API, organizes the data into individual folders based on dates, and saves each train's information in separate JSON files using the save_individual_train_data function. The process iterates through each date within the range, creating a folder for each date and storing the corresponding train data within the designated folders.
+
 **_Note_ data is currently feched 1.-30.12.2023, change the dates from _data_collecting.py_ if needed.**
 
 
@@ -98,7 +115,18 @@ Open a terminal and navigate to the dbt_vr -project directory:
 python ../src/data_processing_vr/data_load.py
 ```
 
-The script will read individual train data from JSON files, process it according to the defined schema, and store it in a DuckDB database (table: bronze_load_b).
+*_create_schema_*: 
+
+function defines a Polars schema for the train data, specifying data types and structures for various attributes. The schema includes information about trains, timetable rows, and causes of delays, using nested structures and lists. This schema is utilized when reading JSON files into a Polars DataFrame.
+
+*_json_files_to_pl_*: 
+
+eads JSON files containing individual train data into a Polars DataFrame. It constructs a schema using the create_schema function and iteratively appends each JSON file's data to the DataFrame. The function assumes a specific directory structure for the JSON files within the "individual_trains" folder.
+
+*_write_data_*: 
+
+function writes the train data from the Polars DataFrame into a DuckDB database. It establishes a connection to the DuckDB database, creates the necessary schema, inserts data into the "bronze_load_b" table, and prints the contents of the table. The DuckDB database path is defined, and the connection is closed after writing the data. The entire process is triggered when the script is executed 
+
 
 ## dbt Commands
 To run the dbt transformations and models (silver & gold), use the following bash-commands in _dbt_vr_ -project -file:
@@ -146,6 +174,8 @@ To process data at the gold level:
 `models/gold/hki_stops.sql`
 
 Where the d_train and f_stop-datas are combined and filtered by station name 'HKI'.  
+
+![Lineage Graph](image-2.png)
 
 
 ## Data Analyse

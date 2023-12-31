@@ -3,7 +3,7 @@ version: 2
 models:
   - name: d_train
     description: >
-      ETL process for transforming the data to silver -level
+      Transforms and structures timetable data from the "bronze_load_b" table, creating individual records, numbering timetable rows, and generating lists of stations based on time, ultimately providing a summarized overview of train and station information.
     columns:
       - name: train_id
         description: Primary key {surrogate}

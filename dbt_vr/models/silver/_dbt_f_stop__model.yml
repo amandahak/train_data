@@ -3,7 +3,7 @@ version: 2
 models:
   - name: f_stop
     description: >
-      ETL process for transforming the data to silver -level
+      Query expands, transforms timetable data for station-centric representation, providing summarized train and station details
     columns:
       - name: stop_sk
         description: Primary key {surrogate}
