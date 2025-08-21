@@ -7,8 +7,8 @@ This repository contains Python scripts for processing and storing train-related
 
 
 ## Infos: 
-* Name: Data-Alustat 2023 - nadinalehtonen
-* Autor(s): Lehtonen, Nadina
+* Name: Data-Alustat 2023
+* Autor(s): Hakkarainen, Amanda
 * Group ID: TTM22SAI
 * Organization: Kajaani University of Applied Sciences (KAMK)
 * Temporal coverage of target data: 2023/12/01 - 2023/12/30
