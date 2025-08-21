@@ -1,3 +1,5 @@
 .venv/
 .data/
 .data_vr/src/playground_vr/browser_datacollect.ipynb
+src/playground_vr/browser_datacollect.ipynb
+data_vr/warehouse/*.duckdb
